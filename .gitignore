@@ -24,4 +24,7 @@ testbin/*
 *.swo
 *~
 
+# macOS temporary files
+.DS_Store
+
 config/samples-kts

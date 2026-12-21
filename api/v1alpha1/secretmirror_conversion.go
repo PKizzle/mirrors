@@ -1,6 +1,8 @@
 package v1alpha1
 
 import (
+	"context"
+
 	"github.com/ktsstudio/mirrors/api/v1alpha2"
 	"sigs.k8s.io/controller-runtime/pkg/conversion"
 )
@@ -21,7 +23,9 @@ func (r *SecretMirror) ConvertTo(dstRaw conversion.Hub) error {
 	dst.Status.MirrorStatus = v1alpha2.MirrorStatus(r.Status.MirrorStatus)
 	dst.Status.LastSyncTime = r.Status.LastSyncTime
 
-	dst.Default()
+	if err := dst.Default(context.Background(), dst); err != nil {
+		return err
+	}
 	return nil
 }
 

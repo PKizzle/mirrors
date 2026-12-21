@@ -3,6 +3,8 @@ package backend
 import (
 	"context"
 	"fmt"
+	"time"
+
 	mirrorsv1alpha2 "github.com/ktsstudio/mirrors/api/v1alpha2"
 	"github.com/ktsstudio/mirrors/pkg/metrics"
 	"github.com/ktsstudio/mirrors/pkg/nskeeper"
@@ -17,7 +19,6 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	"sigs.k8s.io/controller-runtime/pkg/log"
-	"time"
 )
 
 type SecretMirrorContext struct {
@@ -36,7 +37,9 @@ func (c *SecretMirrorContext) Init(ctx context.Context, name types.NamespacedNam
 	}
 
 	c.SecretMirror = &secretMirror
-	c.SecretMirror.Default()
+	if err := c.SecretMirror.Default(ctx, c.SecretMirror); err != nil {
+		return err
+	}
 
 	return nil
 }
